@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Financial Navigator design tokens */
+    --background: 250 40% 97%;          /* pale lavender app bg */
+    --foreground: 252 35% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 252 35% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 252 35% 12%;
+
+    --primary: 262 78% 58%;             /* vivid purple */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 262 78% 96%;
+    --primary-deep: 258 60% 22%;        /* dark gradient card base */
+    --primary-deep-2: 268 55% 32%;
+
+    --secondary: 250 30% 94%;
+    --secondary-foreground: 252 35% 12%;
+
+    --muted: 250 25% 95%;
+    --muted-foreground: 252 10% 45%;
+
+    --accent: 262 78% 96%;
+    --accent-foreground: 262 78% 32%;
+
+    --success: 152 60% 38%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 150 55% 92%;
+
+    --warning: 32 95% 55%;
+
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 25% 90%;
+    --input: 250 25% 90%;
+    --ring: 262 78% 58%;
+
+    --radius: 1.25rem;
+
+    --gradient-deep: linear-gradient(140deg, hsl(258 60% 18%) 0%, hsl(268 55% 30%) 55%, hsl(280 70% 42%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(262 78% 60%) 0%, hsl(280 75% 55%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(152 60% 38%), hsl(160 65% 45%));
+    --shadow-card: 0 8px 24px -12px hsl(258 60% 22% / 0.15);
+    --shadow-elevated: 0 20px 50px -20px hsl(258 60% 22% / 0.35);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  html, body, #root { height: 100%; }
+}
+
+@layer components {
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.04em; }
+  .label-eyebrow { @apply mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground; }
+  .card-surface { @apply bg-card rounded-[28px] shadow-[var(--shadow-card)]; }
+  .gradient-deep { background: var(--gradient-deep); }
+  .gradient-primary { background: var(--gradient-primary); }
+  .pill { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold; }
+  .pill-success { @apply pill bg-[hsl(var(--success-soft))] text-[hsl(var(--success))]; }
+  .pill-primary { @apply pill bg-[hsl(var(--primary-soft))] text-[hsl(var(--primary))]; }
+  .scroll-area-shell { scrollbar-width: none; }
+  .scroll-area-shell::-webkit-scrollbar { display: none; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0); opacity: .85; }
+  50% { transform: translateY(-10px) rotate(2deg); opacity: 1; }
+}
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+@keyframes confetti-pop {
+  0% { transform: scale(0) rotate(0); opacity: 0; }
+  60% { transform: scale(1.1) rotate(20deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.animate-confetti { animation: confetti-pop .8s ease-out both; }
